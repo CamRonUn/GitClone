@@ -3,7 +3,7 @@
 //
 
 #include <gtest/gtest.h>
-#include "../../src/Sha256/sha256.h"
+#include "../../src/helper_lib/Sha256/sha256.h"
 
 TEST(sha256_test, size_test) {
     std::string test = "test";

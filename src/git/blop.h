@@ -7,6 +7,8 @@
 
 
 class blop {
+    public:
+    blop();
 };
 
 

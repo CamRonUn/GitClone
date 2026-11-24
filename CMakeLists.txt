@@ -5,18 +5,15 @@ project(${this})
 set(CMAKE_CXX_STANDARD 23)
 
 enable_testing()
-add_subdirectory(lib/googletest)
-find_package(OpenSSL REQUIRED)
-
-add_executable(untitled main.cpp
-        src/git/blop.cpp
-        src/git/blop.h
-        src/Sha256/sha256.cpp
-        src/Sha256/sha256.h
-)
-
-target_link_libraries(untitled PRIVATE
-        OpenSSL::Crypto
-)
 
 add_subdirectory(tests)
+add_subdirectory(src/git)
+add_subdirectory(src/helper_lib)
+
+add_executable(${this} main.cpp)
+
+target_link_libraries(${this} PRIVATE
+        helpers
+        git
+)
+

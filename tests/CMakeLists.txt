@@ -3,16 +3,14 @@ project(${this})
 
 set(SOURCE
     helper_tests/sha256_test.cpp
-    ../src/Sha256/sha256.h
-    ../src/Sha256/sha256.cpp
 )
 
-find_package(OpenSSL REQUIRED)
 add_executable(${this} ${SOURCE})
+add_subdirectory(${CMAKE_SOURCE_DIR}/lib/googletest ${CMAKE_BINARY_DIR}/googletest)
 
 target_link_libraries(${this} PRIVATE
         GTest::gtest_main
-        OpenSSL::Crypto
+        helpers
 )
 
 include(GoogleTest)
