@@ -3,6 +3,10 @@ set(name helpers)
 add_library(${name}
         Sha256/sha256.cpp
         Sha256/sha256.h
+        Compression/LZ77.cpp
+        Compression/LZ77.h
+        Compression/HuffmanEncoding.cpp
+        Compression/HuffmanEncoding.h
 )
 
 find_package(OpenSSL REQUIRED)
