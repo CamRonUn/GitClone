@@ -3,11 +3,10 @@
 //
 #include <queue>
 #include <gtest/gtest.h>
-#include "../../../../src/helper_lib/Compression/HuffmanEncoding.h"
+#include "../../src/helper_lib/Compression/HuffMan/HuffmanEncoding.h"
 #include "../../../../src/helper_lib/Compression/LZ77.h"
 
-using FreqPair = std::pair<int, char>;
-using PriorityQueue = std::priority_queue<FreqPair, std::vector<FreqPair>, std::greater<FreqPair>>;
+using PriorityQueue = std::priority_queue<HuffManNode, std::vector<HuffManNode>, HuffManNodeComparisons>;
 
 // Test frequency counts being pulled out of PQ for string "This is a tests @@#$><"
 TEST(HuffmanEncoding, getFrequencies) {
@@ -17,7 +16,7 @@ TEST(HuffmanEncoding, getFrequencies) {
     int i = 0;
     while (!pq.empty()) {
         //std::cout << pq.top().first << " " << pq.top().second << std::endl;
-        ASSERT_EQ(results[i], pq.top().first);
+        ASSERT_EQ(results[i], pq.top().getVal());
         i++;
         pq.pop();
     }

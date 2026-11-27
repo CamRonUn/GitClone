@@ -5,8 +5,10 @@ add_library(${name}
         Sha256/sha256.h
         Compression/LZ77.cpp
         Compression/LZ77.h
-        Compression/HuffmanEncoding.cpp
-        Compression/HuffmanEncoding.h
+        Compression/HuffMan/HuffmanEncoding.cpp
+        Compression/HuffMan/HuffmanEncoding.h
+        Compression/HuffMan/HuffManNode.cpp
+        Compression/HuffMan/HuffManNode.h
 )
 
 find_package(OpenSSL REQUIRED)

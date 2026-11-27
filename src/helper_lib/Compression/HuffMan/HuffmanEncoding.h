@@ -6,16 +6,17 @@
 #define GITCLONE_HUFFMANENCODING_H
 #include <utility>
 #include <vector>
+#include "HuffManNodeComparisons.h"
+#include "./HuffManNode.h"
 
-#include "../../../lib/googletest/googletest/include/gtest/gtest_prod.h"
+#include "../../../../lib/googletest/googletest/include/gtest/gtest_prod.h"
 
 class HuffmanEncoding {
 public:
-    static std::string encode(std::string text);
+    static std::vector<char8_t> encode(std::string text);
 
 private:
-    using FreqPair = std::pair<int, char>;
-    using PriorityQueue = std::priority_queue<FreqPair, std::vector<FreqPair>, std::greater<FreqPair>>;
+    using PriorityQueue = std::priority_queue<HuffManNode, std::vector<HuffManNode>, HuffManNodeComparisons>;
 
     static PriorityQueue get_frequencies(const std::string& text);
     FRIEND_TEST(HuffmanEncoding, getFrequencies);
