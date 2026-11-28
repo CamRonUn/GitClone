@@ -7,30 +7,32 @@
 #include <memory>
 
 /**
- * Node class built for humman trees
+ * Node class built for huffman trees
  * val is the total freq on current node + child nodes
+ * left nodes should be set to 0 right nodes should be set to 1 once tree is built
  */
 class HuffManNode {
     public:
-    HuffManNode(int val, char8_t ch) ;
+    using HuffManNodePtr = std::shared_ptr<HuffManNode>;
+    HuffManNode(int val, char ch) ;
 
     void setBit(bool);
-    void setLeftChild(std::unique_ptr<HuffManNode> child);
-    void setRightChild(std::unique_ptr<HuffManNode> child);
+    void setLeftChild(HuffManNodePtr child);
+    void setRightChild(HuffManNodePtr child);
 
     bool getBit() const;
-    char8_t getChar() const;
+    char getChar() const;
     int getVal() const;
 
-    HuffManNode* getLeftChild() const;
-    HuffManNode* getRightChild() const;
+    HuffManNodePtr getLeftChild() const;
+    HuffManNodePtr getRightChild() const;
 
     private:
     int val;
-    char8_t ch;
+    char ch;
     bool bit = false;
-    std::unique_ptr<HuffManNode> left;
-    std::unique_ptr<HuffManNode> right;
+    HuffManNodePtr left;
+    HuffManNodePtr right;
 };
 
 

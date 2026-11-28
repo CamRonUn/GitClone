@@ -6,9 +6,10 @@
 #define GITCLONE_HUFFMANNODECOMPARISONS_H
 #include "HuffManNode.h"
 
+using HuffManNodePtr = std::shared_ptr<HuffManNode>;
 struct HuffManNodeComparisons {
-    bool operator()(const HuffManNode& a, const HuffManNode& b) const {
-        return a.getVal() > b.getVal();}
+    bool operator()(const HuffManNodePtr a, const HuffManNodePtr b) const {
+        return a->getVal() > b->getVal();}
 };
 
 

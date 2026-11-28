@@ -3,7 +3,7 @@ project(${this})
 
 set(SOURCE
     helper_tests/sha256_test.cpp
-    helper_tests/compression_test.cpp
+        helper_tests/HuffMan_Tests.cpp
 )
 
 add_executable(${this} ${SOURCE})

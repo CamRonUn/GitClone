@@ -4,18 +4,20 @@
 
 #include "./HuffManNode.h"
 
-HuffManNode::HuffManNode(int val, char8_t ch) : val(val), ch(ch), left(nullptr), right(nullptr) {}
+#include "HuffManNodeComparisons.h"
+
+HuffManNode::HuffManNode(int val, char ch) : val(val), ch(ch), left(nullptr), right(nullptr) {}
 
 
 void HuffManNode::setBit(bool bit) {
     this->bit = bit;
 };
 
-void HuffManNode::setLeftChild(std::unique_ptr<HuffManNode> child) {
+void HuffManNode::setLeftChild(HuffManNodePtr child) {
     this->left = std::move(child);
 };
 
-void HuffManNode::setRightChild(std::unique_ptr<HuffManNode> child) {
+void HuffManNode::setRightChild(HuffManNodePtr child) {
     this->right = std::move(child);
 };
 
@@ -23,7 +25,7 @@ bool HuffManNode::getBit() const {
     return this->bit;
 };
 
-char8_t HuffManNode::getChar() const {
+char HuffManNode::getChar() const {
     return this->ch;
 };
 
@@ -31,12 +33,12 @@ int HuffManNode::getVal() const {
     return this->val;
 };
 
-HuffManNode* HuffManNode::getLeftChild() const {
-    return left.get();
+HuffManNodePtr HuffManNode::getLeftChild() const {
+    return left;
 };
 
-HuffManNode* HuffManNode::getRightChild() const {
-    return right.get();
+HuffManNodePtr HuffManNode::getRightChild() const {
+    return right;
 };
 
 
