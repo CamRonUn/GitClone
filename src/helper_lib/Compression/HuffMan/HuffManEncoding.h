@@ -4,6 +4,7 @@
 
 #ifndef GITCLONE_HUFFMANENCODING_H
 #define GITCLONE_HUFFMANENCODING_H
+#include <queue>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -15,12 +16,28 @@
 class HuffManEncoding {
 public:
     static std::vector<char8_t> encode(std::string text);
-    using HuffManPriorityQueue = std::priority_queue<HuffManNodePtr, std::vector<HuffManNodePtr>, HuffManNodeComparisons>;
-    // char32_t is the bits and uint8_t is the number of unused bits little endian
-    using HuffManCodeWord = std::pair<char32_t, uint8_t>;
-    using HuffManCodeBook = std::unordered_map<char, HuffManNodePtr>;
 
+    using HuffManPriorityQueue = std::priority_queue<HuffManNodePtr, std::vector<HuffManNodePtr>, HuffManNodeComparisons>;
+    using HuffManCodeWord = std::pair<uint32_t, uint8_t>;
+    using HuffManCodeBook = std::unordered_map<char, HuffManCodeWord>;
+    using HuffManQueuePair = std::pair<HuffManNodePtr, short>;
+
+    struct HuffManEncodingPQCompare {
+        bool operator()(const HuffManQueuePair& a, const HuffManQueuePair& b) const {
+            if (a.second != b.second) {
+                return a.second > b.second;
+            }
+            return a.first->getChar() > b.first->getChar();
+        }
+    };
+    using HuffManEncodingPQ =  std::priority_queue<HuffManQueuePair, std::vector<HuffManQueuePair>, HuffManEncodingPQCompare>;
 private:
+
+    static HuffManCodeBook ConicalHuffManEncoding(HuffManEncodingPQ& pq);
+    FRIEND_TEST(HuffmanEncoding, conincalConstruction);
+
+    static HuffManCodeBook constructHuffManCodeBook(const HuffManNodePtr& head);
+    FRIEND_TEST(HuffmanEncoding, constructHuffManCodeBook);
 
     static HuffManPriorityQueue get_frequencies(const std::string& text);
     FRIEND_TEST(HuffmanEncoding, getFrequencies);

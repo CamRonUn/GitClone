@@ -109,3 +109,60 @@ TEST(HuffmanEncoding, constructHuffManTreeEmpty) {
     HuffManPriorityQueue pq;
     ASSERT_EQ(HuffManEncoding::constructHuffManTree(pq), nullptr);
 }
+
+TEST(HuffmanEncoding, constructHuffManCodeBook) {
+    const HuffManNodePtr head = std::make_shared<HuffManNode>(1, '\0');
+    const HuffManNodePtr l = std::make_shared<HuffManNode>(1, 'a');
+    const HuffManNodePtr r = std::make_shared<HuffManNode>(1, '\0');
+    head->setLeftChild(l);
+    head->setRightChild(r);
+
+    const HuffManNodePtr rl = std::make_shared<HuffManNode>(1, 'b');
+    const HuffManNodePtr rr = std::make_shared<HuffManNode>(1, 'c');
+    r->setLeftChild(rl);
+    r->setRightChild(rr);
+
+    HuffManEncoding::HuffManCodeBook codeBook = HuffManEncoding::constructHuffManCodeBook(head);
+
+
+}
+
+TEST(HuffmanEncoding, conincalConstruction) {
+    HuffManEncoding::HuffManEncodingPQ pq;
+
+    const HuffManNodePtr nA = std::make_shared<HuffManNode>(1, 'a');
+    const HuffManNodePtr nB = std::make_shared<HuffManNode>(1, 'B');
+    const HuffManNodePtr nC = std::make_shared<HuffManNode>(1, 'c');
+    const HuffManNodePtr nD = std::make_shared<HuffManNode>(1, 'd');
+    const HuffManNodePtr nX = std::make_shared<HuffManNode>(1, 'X');
+    const HuffManNodePtr nx = std::make_shared<HuffManNode>(1, 'x');
+    const HuffManNodePtr nY = std::make_shared<HuffManNode>(1, 'y');
+    const HuffManNodePtr nZ = std::make_shared<HuffManNode>(1, 'z');
+    HuffManEncoding::HuffManQueuePair e1 = HuffManEncoding::HuffManQueuePair(nA, 7);
+    HuffManEncoding::HuffManQueuePair e2 = HuffManEncoding::HuffManQueuePair(nB, 3);
+    HuffManEncoding::HuffManQueuePair e3 = HuffManEncoding::HuffManQueuePair(nC, 3);
+    HuffManEncoding::HuffManQueuePair e4 = HuffManEncoding::HuffManQueuePair(nD, 7);
+    HuffManEncoding::HuffManQueuePair e5 = HuffManEncoding::HuffManQueuePair(nX, 8);
+    HuffManEncoding::HuffManQueuePair e6 = HuffManEncoding::HuffManQueuePair(nx, 2);
+    HuffManEncoding::HuffManQueuePair e7 = HuffManEncoding::HuffManQueuePair(nY, 7);
+    HuffManEncoding::HuffManQueuePair e8 = HuffManEncoding::HuffManQueuePair(nZ, 8);
+    pq.push(e1);
+    pq.push(e2);
+    pq.push(e3);
+    pq.push(e4);
+    pq.push(e5);
+    pq.push(e6);
+    pq.push(e7);
+    pq.push(e8);
+
+    HuffManEncoding::HuffManCodeBook codeBook = HuffManEncoding::ConicalHuffManEncoding(pq);
+    ASSERT_EQ(codeBook.size(), 8);
+    ASSERT_EQ(codeBook['x'], HuffManEncoding::HuffManCodeWord(0, 2));
+    ASSERT_EQ(codeBook['c'], HuffManEncoding::HuffManCodeWord(3, 3));
+    ASSERT_EQ(codeBook['B'], HuffManEncoding::HuffManCodeWord(2, 3));
+    ASSERT_EQ(codeBook['a'], HuffManEncoding::HuffManCodeWord(64, 7));
+    ASSERT_EQ(codeBook['d'], HuffManEncoding::HuffManCodeWord(65, 7));
+    ASSERT_EQ(codeBook['y'], HuffManEncoding::HuffManCodeWord(66, 7));
+    ASSERT_EQ(codeBook['X'], HuffManEncoding::HuffManCodeWord(134, 8));
+    ASSERT_EQ(codeBook['z'], HuffManEncoding::HuffManCodeWord(135, 8));
+}
