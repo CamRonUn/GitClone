@@ -72,6 +72,12 @@ HuffManEncoding::HuffManCodeBook HuffManEncoding::constructHuffManCodeBook(const
     return result;
 }
 
+/**
+ * take the huffman encoding PQ and produced unordered map of conical huffman codes.
+ *
+ * @param pq HuffManEncoding::HuffManEncoding pq, containg the character and the length of code word.
+ * @return code book of huffman conical codes
+ */
 HuffManEncoding::HuffManCodeBook HuffManEncoding::ConicalHuffManEncoding(HuffManEncodingPQ& pq) {
     HuffManCodeBook result;
     short currentLength = pq.top().second;

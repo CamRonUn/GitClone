@@ -123,8 +123,9 @@ TEST(HuffmanEncoding, constructHuffManCodeBook) {
     r->setRightChild(rr);
 
     HuffManEncoding::HuffManCodeBook codeBook = HuffManEncoding::constructHuffManCodeBook(head);
-
-
+    ASSERT_EQ(codeBook['a'], HuffManEncoding::HuffManCodeWord(0,1));
+    ASSERT_EQ(codeBook['b'], HuffManEncoding::HuffManCodeWord(2,2));
+    ASSERT_EQ(codeBook['c'], HuffManEncoding::HuffManCodeWord(3,2));
 }
 
 TEST(HuffmanEncoding, conincalConstruction) {
