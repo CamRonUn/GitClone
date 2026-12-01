@@ -8,22 +8,108 @@
 #include <utility>
 #include <functional>
 #include <queue>
+#include <fstream>
 #include "./HuffManNode.h"
 #include "./HuffManNodeComparisons.h"
 
 
 /**
+ * create a huffman encoding to path (.dat file)
+ * first 32 bits = file length
+ * second 32 bits = n = number of code word pairs
+ * list of n 8 bit chars with 8 bit to represent length of codeword (sorted)
+ * followed by file
  *
  * @param text text to be encoded
- * @return a
+ * @param path file path to write to
  */
-std::vector<char8_t> HuffManEncoding::encode(std::string text) {
+void HuffManEncoding::encode(std::string text, const std::string& path) {
 
-    HuffManPriorityQueue counts = get_frequencies(text);
+    const std::unordered_map<char, int> frequencies = count_frequencies(text);
+    HuffManPriorityQueue counts = get_frequencies(frequencies);
 
-    HuffManNodePtr head = constructHuffManTree(counts);
+    const HuffManNodePtr head = constructHuffManTree(counts);
 
-    return std::vector<char8_t>(text.begin(), text.end());
+    HuffManCodeBook codeBook = constructHuffManCodeBook(head);
+
+    uint32_t totalChars = 0;
+    for (const auto [ch, freq] : frequencies) {
+        totalChars += freq;
+    }
+
+    std::ofstream outFile(path, std::ios::binary | std::ios::trunc);
+    if (!outFile.is_open()) {
+        throw std::runtime_error("Error opening file");
+    }
+
+    huffManHeaderConstruction(outFile, codeBook, totalChars);
+
+    uint64_t buffer = 0;
+    uint8_t bufferSize = 0;
+    for (int i = 0; i < text.size(); i++) {
+        HuffManCodeWord codeWord = codeBook[text[i]];
+        uint8_t currentLength = codeWord.second;
+        uint32_t word = codeWord.first;
+        while (currentLength != 0) {
+            if (bufferSize + currentLength >= 64) {
+                uint8_t bufferRemaining = 64 - bufferSize;
+                buffer = (buffer << bufferRemaining) | (word >> (currentLength - bufferRemaining));
+                outFile << buffer;
+                word = word << (32 - currentLength + bufferRemaining);
+                word = word >> (32 - currentLength + bufferRemaining);
+                currentLength -= currentLength - bufferRemaining;
+                bufferSize = 0;
+                buffer = 0;
+            } else {
+                bufferSize += currentLength;
+                buffer = (buffer << currentLength) | word;
+            }
+        }
+    }
+    buffer = buffer << (64 - bufferSize);
+    outFile << buffer;
+
+    outFile.close();
+}
+
+/**
+ *  writes huffman header directly too outFile
+ *  first 32 bits = file length
+ * second 32 bits = n = number of code word pairs
+ * list of n 8 bit chars with 8 bit to represent length of codeword (sorted)
+ *
+ * @param outFile .dat file to write too
+ * @param codeBook unordered_map of all codeWords
+ * @param totalChars uint32_t numbers of chars in original text
+ */
+void HuffManEncoding::huffManHeaderConstruction(std::ofstream& outFile,
+                                                const HuffManCodeBook& codeBook, const uint32_t totalChars) {
+
+    outFile.write(reinterpret_cast<const char *>(&totalChars), sizeof(uint32_t));
+    const uint32_t codeBookSize = codeBook.size();
+    outFile.write(reinterpret_cast<const char *>(&codeBookSize), sizeof(uint32_t));
+
+    struct HeapSortCompare {
+        bool operator()(const std::pair<char, HuffManCodeWord> &a, const std::pair<char, HuffManCodeWord> &b) const {
+            if (a.second.second != b.second.second) {
+                return a.second.second > b.second.second;
+            }
+            return static_cast<unsigned char>(a.first) > static_cast<unsigned char>(b.first);
+        }
+    };
+
+    std::priority_queue<std::pair<char, HuffManCodeWord>, std::vector<std::pair<char, HuffManCodeWord>>,
+                HeapSortCompare> heap;
+    for (auto [ch, codeWordPair] : codeBook) {
+        heap.push((std::pair<char, HuffManCodeWord>(ch, codeWordPair)));
+    }
+    while (!heap.empty()) {
+        std::pair<char, HuffManCodeWord> hPair = heap.top();
+        auto c = (hPair.first);
+        outFile.write(&c, sizeof(c));
+        outFile.write(reinterpret_cast<const char *>(&hPair.second.second), sizeof(hPair.second.second));
+        heap.pop();
+    }
 }
 
 /**
@@ -137,15 +223,10 @@ HuffManNodePtr HuffManEncoding::constructHuffManTree(HuffManPriorityQueue &pq) {
 /**
  * gives PQ of character frequencies in text
  *
- * @param text text to be analyzed
+ * @param
  * @return Priority Queue of huffman nodes (freq, char)
  */
-HuffManEncoding::HuffManPriorityQueue HuffManEncoding::get_frequencies(const std::string& text) {
-    //count frequencies;
-    std::unordered_map<char, int> frequencies;
-    for (int i = 0; i < text.length(); i++) {
-        frequencies[text.at(i)]++;
-    }
+HuffManEncoding::HuffManPriorityQueue HuffManEncoding::get_frequencies(const std::unordered_map<char, int>& frequencies) {
 
     HuffManPriorityQueue result;
 
@@ -156,3 +237,15 @@ HuffManEncoding::HuffManPriorityQueue HuffManEncoding::get_frequencies(const std
 
     return result;
 }
+
+std::unordered_map<char, int> HuffManEncoding::count_frequencies(const std::string& text) {
+    std::unordered_map<char, int> frequencies;
+    for (int i = 0; i < text.length(); i++) {
+        frequencies[text.at(i)]++;
+    }
+
+    return frequencies;
+}
+
+
+

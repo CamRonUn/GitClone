@@ -1,6 +1,7 @@
 //
 // Created by Cameron Taylor on 26/11/2026.
 //
+#include <fstream>
 #include <memory>
 #include <queue>
 #include <gtest/gtest.h>
@@ -8,10 +9,78 @@
 #include "../../../../src/helper_lib/Compression/LZ77.h"
 using HuffManPriorityQueue = std::priority_queue<HuffManNodePtr, std::vector<HuffManNodePtr>, HuffManNodeComparisons>;
 
+TEST(HuffManEncoding, HeaderConstruction) {
+    namespace fs = std::filesystem;
+    const fs::path test_dir = fs::path(__FILE__).parent_path();
+    const fs::path out_path = fs::path(test_dir / "HuffmanHeaderTest.dat");
+    std::string text = "aaaChloe";
+    std::ofstream outFile(out_path,std::ios::binary | std::ios::trunc);
+    ASSERT_TRUE(outFile.is_open());
+    HuffManEncoding::HuffManCodeBook book;
+    book['C'] = HuffManEncoding::HuffManCodeWord(0,2);
+    book['a'] = HuffManEncoding::HuffManCodeWord(1,2);
+    book['e'] = HuffManEncoding::HuffManCodeWord(4,3);
+    book['h'] = HuffManEncoding::HuffManCodeWord(5,3);
+    book['l'] = HuffManEncoding::HuffManCodeWord(6,3);
+    book['o'] = HuffManEncoding::HuffManCodeWord(7,3);
+    uint32_t totalChars = 8;
+    HuffManEncoding::huffManHeaderConstruction(outFile, book, totalChars);
+    outFile.close();
+
+    std::ifstream inFile(out_path,std::ios::binary);
+    ASSERT_TRUE(inFile.is_open());
+    uint32_t size;
+    uint32_t codeWordPairs;
+    char C, a, e, h, l, o;
+    uint8_t Cl, al, el, hl, ll, ol;
+    inFile.read(reinterpret_cast<char*>(&size), sizeof(size));
+    inFile.read(reinterpret_cast<char*>(&codeWordPairs), sizeof(codeWordPairs));
+    ASSERT_EQ(size, totalChars);
+    ASSERT_EQ(codeWordPairs, book.size());
+
+    inFile.read(&C, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&Cl), sizeof(uint8_t));
+    ASSERT_EQ(C, 'C');
+    ASSERT_EQ(Cl, 2);
+
+    inFile.read(&a, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&al), sizeof(uint8_t));
+    ASSERT_EQ(a, 'a');
+    ASSERT_EQ(al, 2);
+
+    inFile.read(&e, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&el), sizeof(uint8_t));
+    ASSERT_EQ(e, 'e');
+    ASSERT_EQ(el, 3);
+
+    inFile.read(&h, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&hl), sizeof(uint8_t));
+    ASSERT_EQ(h, 'h');
+    ASSERT_EQ(hl, 3);
+
+    ASSERT_FALSE(inFile.eof());
+
+    inFile.read(&l, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&ll), sizeof(uint8_t));
+    ASSERT_EQ(l, 'l');
+    ASSERT_EQ(ll, 3);
+
+    inFile.read(&o, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&ol), sizeof(uint8_t));
+    ASSERT_EQ(o, 'o');
+    ASSERT_EQ(ol, 3);
+
+    ASSERT_EQ(inFile.peek(), std::char_traits<char>::eof());
+    inFile.close();
+
+    std::filesystem::remove(out_path);
+}
+
+
 // Test frequency counts being pulled out of PQ for string "This is a tests @@#$><"
 TEST(HuffmanEncoding, getFrequencies) {
     std::string testStr = "This is a test @@#$><";
-    HuffManPriorityQueue pq = HuffManEncoding::get_frequencies(testStr);
+    HuffManPriorityQueue pq = HuffManEncoding::get_frequencies(HuffManEncoding::count_frequencies(testStr));
     int results[] = {1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 4};
     int i = 0;
     while (!pq.empty()) {
@@ -24,7 +93,7 @@ TEST(HuffmanEncoding, getFrequencies) {
 
 // Test empty string returns empty pq
 TEST(HuffmanEncoding, emptyFrequencies) {
-    ASSERT_TRUE(HuffManEncoding::get_frequencies("").empty());
+    ASSERT_TRUE(HuffManEncoding::get_frequencies(HuffManEncoding::count_frequencies("")).empty());
 }
 
 TEST(HuffmanEncoding, constructHuffManTree1) {

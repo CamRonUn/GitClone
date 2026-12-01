@@ -15,7 +15,7 @@
 
 class HuffManEncoding {
 public:
-    static std::vector<char8_t> encode(std::string text);
+    static void encode(std::string text, const std::string& path);
 
     using HuffManPriorityQueue = std::priority_queue<HuffManNodePtr, std::vector<HuffManNodePtr>, HuffManNodeComparisons>;
     using HuffManCodeWord = std::pair<uint32_t, uint8_t>;
@@ -33,13 +33,18 @@ public:
     using HuffManEncodingPQ =  std::priority_queue<HuffManQueuePair, std::vector<HuffManQueuePair>, HuffManEncodingPQCompare>;
 private:
 
+    static void huffManHeaderConstruction(std::ofstream &outFile,
+                                   const std::unordered_map<char, std::pair<uint32_t, uint8_t>> &codeBook,
+                                   uint32_t totalChars);
+    FRIEND_TEST(HuffManEncoding, HeaderConstruction);
+
     static HuffManCodeBook ConicalHuffManEncoding(HuffManEncodingPQ& pq);
     FRIEND_TEST(HuffmanEncoding, conincalConstruction);
 
     static HuffManCodeBook constructHuffManCodeBook(const HuffManNodePtr& head);
     FRIEND_TEST(HuffmanEncoding, constructHuffManCodeBook);
 
-    static HuffManPriorityQueue get_frequencies(const std::string& text);
+    static HuffManPriorityQueue get_frequencies(const std::unordered_map<char, int>& frequencies);
     FRIEND_TEST(HuffmanEncoding, getFrequencies);
     FRIEND_TEST(HuffmanEncoding, emptyFrequencies);
 
@@ -47,6 +52,11 @@ private:
     FRIEND_TEST(HuffmanEncoding, constructHuffManTree1);
     FRIEND_TEST(HuffmanEncoding, constructHuffManTreeLeftChild0RC1);
     FRIEND_TEST(HuffmanEncoding, constructHuffManTreeEmpty);
+
+    static std::unordered_map<char, int> count_frequencies(const std::string &text);
+    FRIEND_TEST(HuffmanEncoding, getFrequencies);
+    FRIEND_TEST(HuffmanEncoding, emptyFrequencies);
+
 };
 
 
