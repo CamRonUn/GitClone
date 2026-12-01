@@ -9,6 +9,73 @@
 #include "../../../../src/helper_lib/Compression/LZ77.h"
 using HuffManPriorityQueue = std::priority_queue<HuffManNodePtr, std::vector<HuffManNodePtr>, HuffManNodeComparisons>;
 
+TEST(HuffManEncoding, FullEncode) {
+    namespace fs = std::filesystem;
+    const fs::path test_dir =fs::path(__FILE__).parent_path();
+    const fs::path out_path = test_dir / "huffman.dat";
+    std::string text = "aaaChloe";
+
+    HuffManEncoding::encode(text, out_path.c_str());
+
+    std::ifstream inFile(out_path,std::ios::binary);
+    ASSERT_TRUE(inFile.is_open());
+    uint32_t size, codeWordPairs;
+    inFile.read(reinterpret_cast<char*>(&size), sizeof(size));
+    inFile.read(reinterpret_cast<char*>(&codeWordPairs), sizeof(codeWordPairs));
+
+    char C, a, e, h, l, o;
+    uint8_t Cl, al, el, hl, ll, ol;
+    ASSERT_EQ(size, 8);
+    ASSERT_EQ(codeWordPairs, 6);
+
+    inFile.read(&a, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&al), sizeof(uint8_t));
+    ASSERT_EQ(a, 'a');
+    ASSERT_EQ(al, 2);
+
+    inFile.read(&o, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&ol), sizeof(uint8_t));
+    ASSERT_EQ(o, 'o');
+    ASSERT_EQ(ol, 2);
+
+    inFile.read(&C, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&Cl), sizeof(uint8_t));
+    ASSERT_EQ(C, 'C');
+    ASSERT_EQ(Cl, 3);
+
+    inFile.read(&e, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&el), sizeof(uint8_t));
+    ASSERT_EQ(e, 'e');
+    ASSERT_EQ(el, 3);
+
+    ASSERT_FALSE(inFile.eof());
+
+    inFile.read(&h, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&hl), sizeof(uint8_t));
+    ASSERT_EQ(h, 'h');
+    ASSERT_EQ(hl, 3);
+
+    inFile.read(&l, sizeof(char));
+    inFile.read(reinterpret_cast<char*>(&ll), sizeof(uint8_t));
+    ASSERT_EQ(l, 'l');
+    ASSERT_EQ(ll, 3);
+
+    /*
+     * dictionary should be a: 00, o: 01
+     * C: 100 e:101 h:110 l: 111
+     * then aaaChloe should be 00000010011011101101 is 20 bits
+     * read will be 64 shifted right 44 bits gives above
+     * which is 8192 + 1024 + 512 + 128 + 64 + 32 + 8 + 4 + 1 = 9965
+     */
+
+    uint64_t word;
+    inFile.read(reinterpret_cast<char*>(&word), sizeof(uint64_t));
+    word = word >> 44;
+    ASSERT_EQ(word, 9965);
+    std::filesystem::remove(out_path);
+}
+
+
 TEST(HuffManEncoding, HeaderConstruction) {
     namespace fs = std::filesystem;
     const fs::path test_dir = fs::path(__FILE__).parent_path();

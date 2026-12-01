@@ -50,11 +50,11 @@ void HuffManEncoding::encode(std::string text, const std::string& path) {
         HuffManCodeWord codeWord = codeBook[text[i]];
         uint8_t currentLength = codeWord.second;
         uint32_t word = codeWord.first;
-        while (currentLength != 0) {
+        while (currentLength > 0) {
             if (bufferSize + currentLength >= 64) {
                 uint8_t bufferRemaining = 64 - bufferSize;
                 buffer = (buffer << bufferRemaining) | (word >> (currentLength - bufferRemaining));
-                outFile << buffer;
+                outFile.write(reinterpret_cast<const char *>(&buffer), sizeof(buffer));
                 word = word << (32 - currentLength + bufferRemaining);
                 word = word >> (32 - currentLength + bufferRemaining);
                 currentLength -= currentLength - bufferRemaining;
@@ -63,11 +63,12 @@ void HuffManEncoding::encode(std::string text, const std::string& path) {
             } else {
                 bufferSize += currentLength;
                 buffer = (buffer << currentLength) | word;
+                currentLength = 0;
             }
         }
     }
     buffer = buffer << (64 - bufferSize);
-    outFile << buffer;
+    outFile.write(reinterpret_cast<const char *>(&buffer), sizeof(buffer));
 
     outFile.close();
 }
