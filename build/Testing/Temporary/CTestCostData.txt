@@ -1,0 +1,5 @@
+sha256_test.size_test 2 0.0234594
+sha256_test.mutation_test 2 0.00480079
+sha256_test.same_string_test 2 0.00523737
+sha256_test.empty_test 2 0.00597946
+---

@@ -1,0 +1,13 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/camerontaylor/CLionProjects/GitClone/build/cmake_install.cmake",
+		"/Users/camerontaylor/CLionProjects/GitClone/build/tests/cmake_install.cmake",
+		"/Users/camerontaylor/CLionProjects/GitClone/build/googletest/cmake_install.cmake",
+		"/Users/camerontaylor/CLionProjects/GitClone/build/googletest/googlemock/cmake_install.cmake",
+		"/Users/camerontaylor/CLionProjects/GitClone/build/googletest/googletest/cmake_install.cmake",
+		"/Users/camerontaylor/CLionProjects/GitClone/build/src/git/cmake_install.cmake",
+		"/Users/camerontaylor/CLionProjects/GitClone/build/src/helper_lib/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

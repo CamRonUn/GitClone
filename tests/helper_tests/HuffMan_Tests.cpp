@@ -9,6 +9,7 @@
 #include "../../../../src/helper_lib/Compression/LZ77.h"
 using HuffManPriorityQueue = std::priority_queue<HuffManNodePtr, std::vector<HuffManNodePtr>, HuffManNodeComparisons>;
 
+// test a full huffman decoding
 TEST(HuffManEncoding, FullEncode) {
     namespace fs = std::filesystem;
     const fs::path test_dir =fs::path(__FILE__).parent_path();
@@ -75,7 +76,7 @@ TEST(HuffManEncoding, FullEncode) {
     std::filesystem::remove(out_path);
 }
 
-
+// test constructing huffman header
 TEST(HuffManEncoding, HeaderConstruction) {
     namespace fs = std::filesystem;
     const fs::path test_dir = fs::path(__FILE__).parent_path();
@@ -143,7 +144,6 @@ TEST(HuffManEncoding, HeaderConstruction) {
     std::filesystem::remove(out_path);
 }
 
-
 // Test frequency counts being pulled out of PQ for string "This is a tests @@#$><"
 TEST(HuffmanEncoding, getFrequencies) {
     std::string testStr = "This is a test @@#$><";
@@ -163,6 +163,7 @@ TEST(HuffmanEncoding, emptyFrequencies) {
     ASSERT_TRUE(HuffManEncoding::get_frequencies(HuffManEncoding::count_frequencies("")).empty());
 }
 
+// test huffman tree constructuction
 TEST(HuffmanEncoding, constructHuffManTree1) {
     HuffManPriorityQueue pq;
     pq.push(std::make_shared<HuffManNode>(1, 'a'));
@@ -220,7 +221,7 @@ TEST(HuffmanEncoding, constructHuffManTree1) {
     ASSERT_EQ(rllr->getChar(), 'b');
 }
 
-
+//test left right property of huffman tree
 TEST(HuffmanEncoding, constructHuffManTreeLeftChild0RC1) {
     HuffManPriorityQueue pq;
     pq.push(std::make_shared<HuffManNode>(1, 'a'));
@@ -241,11 +242,13 @@ TEST(HuffmanEncoding, constructHuffManTreeLeftChild0RC1) {
     ASSERT_TRUE(right->getRightChild()->getBit());
 }
 
+//test huffman tree construction with empty pq
 TEST(HuffmanEncoding, constructHuffManTreeEmpty) {
     HuffManPriorityQueue pq;
     ASSERT_EQ(HuffManEncoding::constructHuffManTree(pq), nullptr);
 }
 
+//test codebook construction
 TEST(HuffmanEncoding, constructHuffManCodeBook) {
     const HuffManNodePtr head = std::make_shared<HuffManNode>(1, '\0');
     const HuffManNodePtr l = std::make_shared<HuffManNode>(1, 'a');
@@ -264,6 +267,7 @@ TEST(HuffmanEncoding, constructHuffManCodeBook) {
     ASSERT_EQ(codeBook['c'], HuffManEncoding::HuffManCodeWord(3,2));
 }
 
+//test conicalConstruction for encoding
 TEST(HuffmanEncoding, conincalConstruction) {
     HuffManEncoding::HuffManEncodingPQ pq;
 
@@ -303,3 +307,94 @@ TEST(HuffmanEncoding, conincalConstruction) {
     ASSERT_EQ(codeBook['X'], HuffManEncoding::HuffManCodeWord(134, 8));
     ASSERT_EQ(codeBook['z'], HuffManEncoding::HuffManCodeWord(135, 8));
 }
+
+// test decoder construction given a header for "loony toons loopy".
+TEST(HuffmanEncoding, readHuffManConincalDecoder) {
+    namespace fs = std::filesystem;
+    const fs::path filePath = fs::path(__FILE__).parent_path();
+    const auto testPath = fs::path(filePath / "readEmptyConicalDecoderTest.dat");
+    std::ofstream outFile(testPath.string(), std::ios::binary | std::ios::trunc);
+    uint32_t totalPairs = 6;
+    char o = 'o', n ='n', p ='p', y ='y', l ='l', s = 's';
+    uint8_t ol = 1, nl = 3, pl =3, yl =3, ll = 4, sl =4;
+    outFile.write(reinterpret_cast<char *>(&totalPairs), sizeof(totalPairs));
+    outFile.write((&o), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&ol), sizeof(uint8_t));
+    outFile.write((&n), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&nl), sizeof(uint8_t));
+    outFile.write((&p), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&pl), sizeof(uint8_t));
+    outFile.write((&y), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&yl), sizeof(uint8_t));
+    outFile.write((&l), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&ll), sizeof(uint8_t));
+    outFile.write((&s), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&sl), sizeof(uint8_t));
+    outFile.close();
+
+    std::ifstream inFile(testPath.string(), std::ios::binary);
+    auto decoderTuple = HuffManEncoding::readHuffManConincalDecoder(inFile);
+    std::vector<char> symbols = std::get<0>(decoderTuple);
+    std::vector<int> firstSymbolsOfLength = std::get<1>(decoderTuple);
+    std::vector<int> firstCodeWordOfLength = std::get<2>(decoderTuple);
+    std::vector<int> CodeWordsOfLength = std::get<3>(decoderTuple);
+
+    //test symbols
+    ASSERT_EQ(symbols[0], 'o');
+    ASSERT_EQ(symbols[1], 'n');
+    ASSERT_EQ(symbols[2], 'p');
+    ASSERT_EQ(symbols[3], 'y');
+    ASSERT_EQ(symbols[4], 'l');
+    ASSERT_EQ(symbols[5], 's');
+
+    //test firstSybolsOfLength
+    ASSERT_EQ(firstSymbolsOfLength[0], -1);
+    ASSERT_EQ(firstSymbolsOfLength[1], 0);
+    ASSERT_EQ(firstSymbolsOfLength[2], -1);
+    ASSERT_EQ(firstSymbolsOfLength[3], 1);
+    ASSERT_EQ(firstSymbolsOfLength[4], 4);
+    ASSERT_EQ(firstSymbolsOfLength[5], -1);
+
+    //test fristCodeWordOf length
+    ASSERT_EQ(firstCodeWordOfLength[0], -1);
+    ASSERT_EQ(firstCodeWordOfLength[1], 0);
+    ASSERT_EQ(firstCodeWordOfLength[2], -1);
+    ASSERT_EQ(firstCodeWordOfLength[3], 4);
+    ASSERT_EQ(firstCodeWordOfLength[4], 14);
+    ASSERT_EQ(firstCodeWordOfLength[5], -1);
+
+    //test codeWordsOfLength
+    ASSERT_EQ(CodeWordsOfLength[0], -1);
+    ASSERT_EQ(CodeWordsOfLength[1], 1);
+    ASSERT_EQ(CodeWordsOfLength[2], -1);
+    ASSERT_EQ(CodeWordsOfLength[3], 3);
+    ASSERT_EQ(CodeWordsOfLength[4], 2);
+    ASSERT_EQ(CodeWordsOfLength[5], -1);
+
+    fs::remove(testPath.string());
+}
+
+//test huffMan Conical decoder construction if empty file is given should return empty arrays
+TEST(HuffmanEncoding, readEmptyHuffManConincalDecoder) {
+    namespace fs = std::filesystem;
+    fs::path filePath = fs::path(__FILE__).parent_path();
+    fs::path testPath = fs::path(filePath / "readEmptyConicalDecoderTest");
+    std::ofstream outFile(testPath.string(), std::ios::binary | std::ios::trunc);
+
+    std::ifstream inFile(testPath.string(), std::ios::binary);
+
+    auto decoderTuple = HuffManEncoding::readHuffManConincalDecoder(inFile);
+    std::vector<char> symbols = std::get<0>(decoderTuple);
+    std::vector<int> firstSymbolsOfLength = std::get<1>(decoderTuple);
+    std::vector<int> firstCodeWordOfLength = std::get<2>(decoderTuple);
+    std::vector<int> CodeWordsOfLength = std::get<3>(decoderTuple);
+
+    ASSERT_EQ(symbols.size(), 0);
+
+    for (int i = 0; i < 256; i++) {
+        ASSERT_EQ(firstSymbolsOfLength[i], -1);
+        ASSERT_EQ(firstCodeWordOfLength[i], -1);
+        ASSERT_EQ(CodeWordsOfLength[i], -1);
+    }
+}
+
