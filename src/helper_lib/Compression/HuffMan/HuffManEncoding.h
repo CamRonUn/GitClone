@@ -15,7 +15,9 @@
 
 class HuffManEncoding {
 public:
+    static void decode(const std::string& inPath,const std::string& outPath);
     static void encode(std::string text, const std::string& path);
+
 
     using HuffManPriorityQueue = std::priority_queue<HuffManNodePtr, std::vector<HuffManNodePtr>, HuffManNodeComparisons>;
     using HuffManCodeWord = std::pair<uint32_t, uint8_t>;
@@ -31,7 +33,13 @@ public:
         }
     };
     using HuffManEncodingPQ =  std::priority_queue<HuffManQueuePair, std::vector<HuffManQueuePair>, HuffManEncodingPQCompare>;
+
 private:
+
+    static std::tuple<std::vector<char>, std::vector<int>, std::vector<int>, std::vector<int>> readHuffManConincalDecoder(
+        std::ifstream &inFile);
+    FRIEND_TEST(HuffmanEncoding, readHuffManConincalDecoder);
+    FRIEND_TEST(HuffmanEncoding, readEmptyHuffManConincalDecoder);
 
     static void huffManHeaderConstruction(std::ofstream &outFile,
                                    const std::unordered_map<char, std::pair<uint32_t, uint8_t>> &codeBook,

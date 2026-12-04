@@ -1,7 +1,6 @@
 //
 // Created by Cameron Taylor on 26/11/2026.
 //
-#include <iostream>
 #include "./HuffManEncoding.h"
 #include <unordered_map>
 #include <vector>
@@ -11,6 +10,18 @@
 #include <fstream>
 #include "./HuffManNode.h"
 #include "./HuffManNodeComparisons.h"
+
+void HuffManEncoding::decode(const std::string& inPath,const std::string& outPath) {
+    std::ifstream inFile(inPath, std::ios::binary);
+    if (!inFile.is_open()) {
+        throw std::runtime_error("Error opening file");
+    }
+
+    uint32_t totalChars;
+    inFile.read(reinterpret_cast<char *>(&totalChars), sizeof(totalChars));
+
+
+}
 
 
 /**
@@ -71,6 +82,69 @@ void HuffManEncoding::encode(std::string text, const std::string& path) {
     outFile.write(reinterpret_cast<const char *>(&buffer), sizeof(buffer));
 
     outFile.close();
+}
+
+
+/**
+ * produce a tuple containg the vectors needed to decode connical huffman from the header of the huffman File
+ *
+ * @param inFile the file being read / decoded
+ * @param numberOfPairs the number of codeword pairs to read (char, length)
+ * @return tuple of vectors for vector<char> symbols the symbols in conical ordering, vector<int> first symbol of length
+ * l's position in symbols vector, vector<int> first code word of length l, vector<int> codeWordsOfLength[l] = number of
+ * code words of length l.
+ *
+ */
+std::tuple<std::vector<char>, std::vector<int>, std::vector<int>, std::vector<int>>
+            HuffManEncoding::readHuffManConincalDecoder(std::ifstream &inFile) {
+
+    uint32_t totalPairs = 0;
+    bool noFile = false;
+    inFile.read(reinterpret_cast<char *>(&totalPairs), sizeof(totalPairs));
+    if (totalPairs < 0 || inFile.eof()) {noFile = true;}
+
+    std::vector<char> symbols;
+    std::vector<int> codeWordsOfLength(256,-1);
+    std::vector<int> firstSymbolOfLength(256, -1);
+    std::vector<int> firstCodeWordOfLength(256, -1);
+
+    if (noFile) {return {symbols, firstSymbolOfLength, firstCodeWordOfLength, codeWordsOfLength};}
+
+    char symbol;
+    uint8_t codeWordLength;
+    uint32_t codeWord = 0;
+    uint8_t previousCodeWordLength;
+
+    //peek for first code word Length
+    const std::streampos startOfDictionary = inFile.tellg();
+    inFile.read(&symbol, sizeof(char));
+    inFile.read(reinterpret_cast<char *>(&previousCodeWordLength), sizeof(uint8_t));
+    inFile.clear();
+    inFile.seekg(startOfDictionary);
+
+    bool first = true;
+    while (totalPairs > 0) {
+        inFile.read(&symbol, sizeof(char));
+        inFile.read(reinterpret_cast<char *>(&codeWordLength), sizeof(uint8_t));
+        uint8_t diffInLen = codeWordLength - previousCodeWordLength;
+        codeWord <<= diffInLen;
+
+        if (codeWordsOfLength[codeWordLength] == -1) {codeWordsOfLength[codeWordLength] = 0;};
+        codeWordsOfLength[codeWordLength]++;
+        symbols.push_back(symbol);
+
+        if (diffInLen > 0 || first) {
+            firstSymbolOfLength[codeWordLength] = symbols.size() - 1;
+            firstCodeWordOfLength[codeWordLength] = static_cast<int>(codeWord);
+            if (first) {first = false;};
+        }
+
+        previousCodeWordLength = codeWordLength;
+        codeWord++;
+        totalPairs--;
+    }
+
+    return {symbols, firstSymbolOfLength, firstCodeWordOfLength, codeWordsOfLength};
 }
 
 /**
@@ -239,6 +313,13 @@ HuffManEncoding::HuffManPriorityQueue HuffManEncoding::get_frequencies(const std
     return result;
 }
 
+
+/**
+ * count the occurrences of each char in text.
+ *
+ * @param text text you want to count frequencies of
+ * @return unordered map of char ant int where int is the frequency of char in text
+ */
 std::unordered_map<char, int> HuffManEncoding::count_frequencies(const std::string& text) {
     std::unordered_map<char, int> frequencies;
     for (int i = 0; i < text.length(); i++) {

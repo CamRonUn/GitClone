@@ -1,0 +1,2 @@
+/usr/bin/ar qc libhelpers.a CMakeFiles/helpers.dir/Sha256/sha256.cpp.o CMakeFiles/helpers.dir/Compression/LZ77.cpp.o CMakeFiles/helpers.dir/Compression/HuffMan/HuffmanEncoding.cpp.o CMakeFiles/helpers.dir/Compression/HuffMan/HuffManNode.cpp.o
+/usr/bin/ranlib libhelpers.a

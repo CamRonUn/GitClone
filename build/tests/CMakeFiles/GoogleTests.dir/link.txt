@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/GoogleTests.dir/helper_tests/sha256_test.cpp.o CMakeFiles/GoogleTests.dir/helper_tests/HuffMan_Tests.cpp.o -o GoogleTests  ../lib/libgtest_main.a ../src/helper_lib/libhelpers.a ../lib/libgtest.a /opt/homebrew/opt/openssl@3/lib/libcrypto.dylib

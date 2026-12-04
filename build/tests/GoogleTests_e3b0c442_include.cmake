@@ -1,0 +1,5 @@
+if(EXISTS "/Users/camerontaylor/CLionProjects/GitClone/build/tests/GoogleTests_e3b0c442_tests.cmake")
+  include("/Users/camerontaylor/CLionProjects/GitClone/build/tests/GoogleTests_e3b0c442_tests.cmake")
+else()
+  add_test(GoogleTests_NOT_BUILT GoogleTests_NOT_BUILT)
+endif()

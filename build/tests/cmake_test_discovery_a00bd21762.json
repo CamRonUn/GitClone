@@ -1,0 +1,32 @@
+{
+  "tests": 4,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "sha256_test",
+      "tests": 4,
+      "testsuite": [
+        {
+          "name": "size_test",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/sha256_test.cpp",
+          "line": 8
+        },
+        {
+          "name": "mutation_test",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/sha256_test.cpp",
+          "line": 13
+        },
+        {
+          "name": "same_string_test",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/sha256_test.cpp",
+          "line": 21
+        },
+        {
+          "name": "empty_test",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/sha256_test.cpp",
+          "line": 29
+        }
+      ]
+    }
+  ]
+}

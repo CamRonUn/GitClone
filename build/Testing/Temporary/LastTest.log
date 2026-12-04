@@ -1,0 +1,111 @@
+Start testing: Nov 24 16:24 AEST
+----------------------------------------------------------
+1/4 Testing: sha256_test.size_test
+1/4 Test: sha256_test.size_test
+Command: "/Users/camerontaylor/CLionProjects/GitClone/build/tests/GoogleTests" "--gtest_filter=sha256_test.size_test" "--gtest_also_run_disabled_tests"
+Directory: /Users/camerontaylor/CLionProjects/GitClone/build/tests
+"sha256_test.size_test" start time: Nov 24 16:24 AEST
+Output:
+----------------------------------------------------------
+Running main() from /Users/camerontaylor/CLionProjects/GitClone/lib/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = sha256_test.size_test
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from sha256_test
+[ RUN      ] sha256_test.size_test
+[       OK ] sha256_test.size_test (13 ms)
+[----------] 1 test from sha256_test (13 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (13 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"sha256_test.size_test" end time: Nov 24 16:24 AEST
+"sha256_test.size_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: sha256_test.mutation_test
+2/4 Test: sha256_test.mutation_test
+Command: "/Users/camerontaylor/CLionProjects/GitClone/build/tests/GoogleTests" "--gtest_filter=sha256_test.mutation_test" "--gtest_also_run_disabled_tests"
+Directory: /Users/camerontaylor/CLionProjects/GitClone/build/tests
+"sha256_test.mutation_test" start time: Nov 24 16:24 AEST
+Output:
+----------------------------------------------------------
+Running main() from /Users/camerontaylor/CLionProjects/GitClone/lib/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = sha256_test.mutation_test
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from sha256_test
+[ RUN      ] sha256_test.mutation_test
+[       OK ] sha256_test.mutation_test (1 ms)
+[----------] 1 test from sha256_test (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"sha256_test.mutation_test" end time: Nov 24 16:24 AEST
+"sha256_test.mutation_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: sha256_test.same_string_test
+3/4 Test: sha256_test.same_string_test
+Command: "/Users/camerontaylor/CLionProjects/GitClone/build/tests/GoogleTests" "--gtest_filter=sha256_test.same_string_test" "--gtest_also_run_disabled_tests"
+Directory: /Users/camerontaylor/CLionProjects/GitClone/build/tests
+"sha256_test.same_string_test" start time: Nov 24 16:24 AEST
+Output:
+----------------------------------------------------------
+Running main() from /Users/camerontaylor/CLionProjects/GitClone/lib/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = sha256_test.same_string_test
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from sha256_test
+[ RUN      ] sha256_test.same_string_test
+[       OK ] sha256_test.same_string_test (1 ms)
+[----------] 1 test from sha256_test (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"sha256_test.same_string_test" end time: Nov 24 16:24 AEST
+"sha256_test.same_string_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: sha256_test.empty_test
+4/4 Test: sha256_test.empty_test
+Command: "/Users/camerontaylor/CLionProjects/GitClone/build/tests/GoogleTests" "--gtest_filter=sha256_test.empty_test" "--gtest_also_run_disabled_tests"
+Directory: /Users/camerontaylor/CLionProjects/GitClone/build/tests
+"sha256_test.empty_test" start time: Nov 24 16:24 AEST
+Output:
+----------------------------------------------------------
+Running main() from /Users/camerontaylor/CLionProjects/GitClone/lib/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = sha256_test.empty_test
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from sha256_test
+[ RUN      ] sha256_test.empty_test
+[       OK ] sha256_test.empty_test (2 ms)
+[----------] 1 test from sha256_test (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"sha256_test.empty_test" end time: Nov 24 16:24 AEST
+"sha256_test.empty_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 24 16:24 AEST
