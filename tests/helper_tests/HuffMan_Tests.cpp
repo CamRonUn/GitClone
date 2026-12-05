@@ -396,5 +396,51 @@ TEST(HuffmanEncoding, readEmptyHuffManConincalDecoder) {
         ASSERT_EQ(firstCodeWordOfLength[i], -1);
         ASSERT_EQ(CodeWordsOfLength[i], -1);
     }
+
+    fs::remove(testPath.string());
 }
 
+//test decode simple "loonyoonsloopy" file
+TEST(HuffManEncoding, decodeSimple) {
+    namespace fs = std::filesystem;
+    const fs::path filePath = fs::path(__FILE__).parent_path();
+    const auto testPath = fs::path(filePath / "encodeSimpleDecodeTest.dat");
+    std::ofstream outFile(testPath.string(), std::ios::binary | std::ios::trunc);
+    uint32_t totalPairs = 6;
+    uint32_t totalChars = 14;
+    outFile.write(reinterpret_cast<char *>(&totalChars), sizeof(uint32_t));
+    char o = 'o', n ='n', p ='p', y ='y', l ='l', s = 's';
+    uint8_t ol = 1, nl = 3, pl =3, yl =3, ll = 4, sl =4;
+    outFile.write(reinterpret_cast<char *>(&totalPairs), sizeof(totalPairs));
+    outFile.write((&o), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&ol), sizeof(uint8_t));
+    outFile.write((&n), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&nl), sizeof(uint8_t));
+    outFile.write((&p), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&pl), sizeof(uint8_t));
+    outFile.write((&y), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&yl), sizeof(uint8_t));
+    outFile.write((&l), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&ll), sizeof(uint8_t));
+    outFile.write((&s), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&sl), sizeof(uint8_t));
+    uint64_t sentence = 16312881274538688512ULL;
+    outFile.write(reinterpret_cast<char *>(&sentence), sizeof(uint64_t));
+    outFile.close();
+
+    fs::path inPath = fs::path(filePath / "result.cpp" );
+    HuffManEncoding::decode(testPath.string(), inPath.string());
+
+    std::ifstream inFile(inPath.string());
+    for (char c : std::string_view{"loonyoopsloopy"}) {
+        char r = static_cast<char>(inFile.get());
+        ASSERT_EQ(r, c);
+    }
+
+    char r = static_cast<char>(inFile.get());
+    std::cout << r;
+    ASSERT_TRUE(inFile.eof());
+    inFile.close();
+    fs::remove(testPath.string());
+    fs::remove(testPath.string());
+}

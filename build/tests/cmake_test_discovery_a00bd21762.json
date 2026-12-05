@@ -1,5 +1,5 @@
 {
-  "tests": 4,
+  "tests": 16,
   "name": "AllTests",
   "testsuites": [
     {
@@ -25,6 +25,78 @@
           "name": "empty_test",
           "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/sha256_test.cpp",
           "line": 29
+        }
+      ]
+    },
+    {
+      "name": "HuffManEncoding",
+      "tests": 3,
+      "testsuite": [
+        {
+          "name": "FullEncode",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 13
+        },
+        {
+          "name": "HeaderConstruction",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 80
+        },
+        {
+          "name": "decodeSimple",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 404
+        }
+      ]
+    },
+    {
+      "name": "HuffmanEncoding",
+      "tests": 9,
+      "testsuite": [
+        {
+          "name": "getFrequencies",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 148
+        },
+        {
+          "name": "emptyFrequencies",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 162
+        },
+        {
+          "name": "constructHuffManTree1",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 167
+        },
+        {
+          "name": "constructHuffManTreeLeftChild0RC1",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 225
+        },
+        {
+          "name": "constructHuffManTreeEmpty",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 246
+        },
+        {
+          "name": "constructHuffManCodeBook",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 252
+        },
+        {
+          "name": "conincalConstruction",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 271
+        },
+        {
+          "name": "readHuffManConincalDecoder",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 312
+        },
+        {
+          "name": "readEmptyHuffManConincalDecoder",
+          "file": "\/Users\/camerontaylor\/CLionProjects\/GitClone\/tests\/helper_tests\/HuffMan_Tests.cpp",
+          "line": 378
         }
       ]
     }

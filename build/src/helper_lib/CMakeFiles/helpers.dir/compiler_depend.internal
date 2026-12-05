@@ -371,6 +371,8 @@ src/helper_lib/CMakeFiles/helpers.dir/Compression/HuffMan/HuffManNode.cpp.o
  /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stddef.h
  /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdint.h
  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNode.h
+ /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNode.h
+ /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNodeComparisons.h
 
 src/helper_lib/CMakeFiles/helpers.dir/Compression/HuffMan/HuffmanEncoding.cpp.o
  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffmanEncoding.cpp
@@ -1111,9 +1113,9 @@ src/helper_lib/CMakeFiles/helpers.dir/Compression/HuffMan/HuffmanEncoding.cpp.o
  /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdint.h
  /Users/camerontaylor/CLionProjects/GitClone/lib/googletest/googletest/include/gtest/gtest_prod.h
  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNode.h
+ /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManEncoding.h
  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNode.h
  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNodeComparisons.h
- /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffmanEncoding.h
 
 src/helper_lib/CMakeFiles/helpers.dir/Compression/LZ77.cpp.o
  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/LZ77.cpp
