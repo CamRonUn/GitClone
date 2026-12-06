@@ -396,5 +396,143 @@ TEST(HuffmanEncoding, readEmptyHuffManConincalDecoder) {
         ASSERT_EQ(firstCodeWordOfLength[i], -1);
         ASSERT_EQ(CodeWordsOfLength[i], -1);
     }
+
+    fs::remove(testPath.string());
 }
+
+//test decode simple "loonyoonsloopy" file
+TEST(HuffManEncoding, decodeSimple) {
+    namespace fs = std::filesystem;
+    const fs::path filePath = fs::path(__FILE__).parent_path();
+    const auto testPath = fs::path(filePath / "encodeSimpleDecodeTest.dat");
+    std::ofstream outFile(testPath.string(), std::ios::binary | std::ios::trunc);
+    uint32_t totalPairs = 6;
+    uint32_t totalChars = 14;
+    outFile.write(reinterpret_cast<char *>(&totalChars), sizeof(uint32_t));
+    char o = 'o', n ='n', p ='p', y ='y', l ='l', s = 's';
+    uint8_t ol = 1, nl = 3, pl =3, yl =3, ll = 4, sl =4;
+    outFile.write(reinterpret_cast<char *>(&totalPairs), sizeof(totalPairs));
+    outFile.write((&o), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&ol), sizeof(uint8_t));
+    outFile.write((&n), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&nl), sizeof(uint8_t));
+    outFile.write((&p), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&pl), sizeof(uint8_t));
+    outFile.write((&y), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&yl), sizeof(uint8_t));
+    outFile.write((&l), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&ll), sizeof(uint8_t));
+    outFile.write((&s), sizeof(char));
+    outFile.write(reinterpret_cast<char *>(&sl), sizeof(uint8_t));
+    uint64_t sentence = 16312881274538688512ULL;
+    outFile.write(reinterpret_cast<char *>(&sentence), sizeof(uint64_t));
+    outFile.close();
+
+    fs::path inPath = fs::path(filePath / "result.cpp" );
+    HuffManEncoding::decode(testPath.string(), inPath.string());
+
+    std::ifstream inFile(inPath.string());
+    for (char c : std::string_view{"loonyoopsloopy"}) {
+        char r = static_cast<char>(inFile.get());
+        ASSERT_EQ(r, c);
+    }
+
+    char r = static_cast<char>(inFile.get());
+    std::cout << r;
+    ASSERT_TRUE(inFile.eof());
+    inFile.close();
+    fs::remove(testPath.string());
+    fs::remove(inPath.string());
+}
+
+// full huffmanencode and decode text lowerCase Only
+TEST(HuffManEncoding, fullEncodeDecodeAllLower) {
+    namespace fs = std::filesystem;
+    const fs::path filePath = fs::path(__FILE__).parent_path();
+    const fs::path testFile = fs::path(filePath / "encodeSimpleDecodeTest.txt");
+    const fs::path testFileDat = fs::path(filePath / "encodeSimpleDecodeTest.dat");
+    std::ofstream outFile(testFile.string());
+    std::string text = "thisisasligghtlylonger";
+    outFile << text;
+    outFile.close();
+    fs::path outputPath = fs::path(filePath / "simpleOutPutTest.txt");
+    HuffManEncoding::encode(text, testFileDat.string());
+    HuffManEncoding::decode(testFileDat.string(), outputPath.string());
+    std::ifstream original(testFile.string());
+    std::ifstream decoded(outputPath.string());
+    std::string lineOG;
+    std::string lineDecoded;
+    while (std::getline(original, lineOG)) {
+        std::getline(decoded, lineDecoded);
+        ASSERT_EQ(lineDecoded, lineOG);
+    }
+    original.close();
+    decoded.close();
+
+
+    fs::remove(testFile.string());
+    fs::remove(outputPath.string());
+    fs::remove(testFileDat.string());
+}
+
+// full huffmanencode and decode text on short file
+TEST(HuffManEncoding, fullSimiple) {
+    namespace fs = std::filesystem;
+    const fs::path filePath = fs::path(__FILE__).parent_path();
+    const fs::path testFile = fs::path(filePath / "encodeSimpleDecodeTest.txt");
+    const fs::path testFileDat = fs::path(filePath / "encodeSimpleDecodeTest.dat");
+    std::ofstream outFile(testFile.string());
+    std::string text = "This will be the text i am trying to encode. It contains a few capitals a few word's and basic "
+                       "grammer, this file will not be too long. Hopefully we get some decent compression but more importantly "
+                       "it decodes correctly.";
+    outFile << text;
+    outFile.close();
+    fs::path outputPath = fs::path(filePath / "simpleOutPutTest.txt");
+    HuffManEncoding::encode(text, testFileDat.string());
+    HuffManEncoding::decode(testFileDat.string(), outputPath.string());
+    std::ifstream original(testFile.string());
+    std::ifstream decoded(outputPath.string());
+    std::string lineOG;
+    std::string lineDecoded;
+    while (std::getline(original, lineOG)) {
+        std::getline(decoded, lineDecoded);
+        ASSERT_EQ(lineDecoded, lineOG);
+    }
+    original.close();
+    decoded.close();
+
+    fs::remove(testFile.string());
+    fs::remove(outputPath.string());
+    fs::remove(testFileDat.string());
+}
+
+TEST(HuffManEncoding, thisFile) {
+    namespace fs = std::filesystem;
+    const fs::path filePath = fs::path(__FILE__).parent_path();
+    const fs::path thisFile = fs::path(filePath / "HuffMan_tests.cpp");
+    const fs::path testFileDat = fs::path(filePath / "thisFile.dat");
+    fs::path outputPath = fs::path(filePath / "simpleOutPutTest.cpp");
+    std::ifstream original(thisFile.string(), std::ios::binary);
+    std::ostringstream buffer;
+    buffer << original.rdbuf();
+    original.close();
+
+    HuffManEncoding::encode(buffer.str(), testFileDat.string());
+    HuffManEncoding::decode(testFileDat.string(), outputPath.string());
+    std::ifstream og(thisFile.string());
+    std::ifstream decoded(outputPath.string());
+    std::string lineOG;
+    std::string lineDecoded;
+    while (std::getline(og, lineOG)) {
+        std::getline(decoded, lineDecoded);
+        ASSERT_EQ(lineDecoded, lineOG);
+    }
+    original.close();
+    decoded.close();
+
+    fs::remove(outputPath.string());
+    fs::remove(testFileDat.string());
+}
+
+
 

@@ -369,7 +369,9 @@ src/helper_lib/CMakeFiles/helpers.dir/Compression/HuffMan/HuffManNode.cpp.o: /Us
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/ptrcheck.h \
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stddef.h \
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdint.h \
-  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNode.h
+  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNode.h \
+  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNode.h \
+  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNodeComparisons.h
 
 src/helper_lib/CMakeFiles/helpers.dir/Compression/HuffMan/HuffmanEncoding.cpp.o: /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffmanEncoding.cpp \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Availability.h \
@@ -1109,9 +1111,9 @@ src/helper_lib/CMakeFiles/helpers.dir/Compression/HuffMan/HuffmanEncoding.cpp.o:
   /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdint.h \
   /Users/camerontaylor/CLionProjects/GitClone/lib/googletest/googletest/include/gtest/gtest_prod.h \
   /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNode.h \
+  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManEncoding.h \
   /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNode.h \
-  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNodeComparisons.h \
-  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffmanEncoding.h
+  /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNodeComparisons.h
 
 src/helper_lib/CMakeFiles/helpers.dir/Compression/LZ77.cpp.o: /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/LZ77.cpp \
   /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/LZ77.h
@@ -1868,10 +1870,6 @@ src/helper_lib/CMakeFiles/helpers.dir/Sha256/sha256.cpp.o: /Users/camerontaylor/
 
 /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Sha256/sha256.cpp:
 
-/Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffmanEncoding.h:
-
-/Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNodeComparisons.h:
-
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/stdarg.h:
 
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/limits.h:
@@ -2342,6 +2340,8 @@ src/helper_lib/CMakeFiles/helpers.dir/Sha256/sha256.cpp.o: /Users/camerontaylor/
 
 /Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffmanEncoding.cpp:
 
+/Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManNodeComparisons.h:
+
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/array:
 
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include/__stddef_wchar_t.h:
@@ -2753,6 +2753,8 @@ src/helper_lib/CMakeFiles/helpers.dir/Sha256/sha256.cpp.o: /Users/camerontaylor/
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/datasizeof.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_size_t.h:
+
+/Users/camerontaylor/CLionProjects/GitClone/src/helper_lib/Compression/HuffMan/HuffManEncoding.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__type_traits/copy_cvref.h:
 

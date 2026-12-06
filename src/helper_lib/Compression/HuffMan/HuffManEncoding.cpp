@@ -17,10 +17,58 @@ void HuffManEncoding::decode(const std::string& inPath,const std::string& outPat
         throw std::runtime_error("Error opening file");
     }
 
+    std::ofstream outFile(outPath);
+    if (!outFile.is_open()) {
+        throw std::runtime_error("Error opening file");
+    }
+
     uint32_t totalChars;
     inFile.read(reinterpret_cast<char *>(&totalChars), sizeof(totalChars));
 
+    const auto decoderTuple = readHuffManConincalDecoder(inFile);
+    const auto symbols = std::get<0>(decoderTuple);
+    const auto firstSymbolOfLength = std::get<1>(decoderTuple);
+    const auto firstCodeWordOfLength = std::get<2>(decoderTuple);
+    const auto codeWordsOfLength = std::get<3>(decoderTuple);
 
+    int64_t readingBuffer;
+    int8_t readingBufferRemaining = 0;
+    uint64_t currentWord = 0;
+    uint8_t currentLength = 0;
+    bool charFound = false;
+
+    while (totalChars > 0) {
+        while (charFound == false) {
+            if (readingBufferRemaining == 0) {
+                inFile.read(reinterpret_cast<char*>(&readingBuffer), sizeof(readingBuffer));
+                readingBufferRemaining = 64;
+            }
+            currentWord |= (readingBuffer & 0x8000000000000000ULL) >> 63;
+            currentLength++;
+            if (codeWordsOfLength[currentLength] > 0) {
+                int upperBound =  firstCodeWordOfLength[currentLength] + codeWordsOfLength[currentLength];
+                if (upperBound > 0 && currentWord < upperBound) {
+                    uint32_t symbolIndex = firstSymbolOfLength[currentLength] + (currentWord - firstCodeWordOfLength[currentLength]);
+                    outFile.put(symbols[symbolIndex]);
+                    charFound = true;
+                }
+            }
+
+            //get ready for next bit
+            readingBuffer = readingBuffer << 1;
+            readingBufferRemaining -= 1;
+            currentWord <<= 1;
+        }
+
+        //reset for next char
+        currentLength = 0;
+        currentWord = 0;
+        charFound = false;
+        totalChars--;
+    }
+
+    outFile.close();
+    inFile.close();
 }
 
 
@@ -68,7 +116,7 @@ void HuffManEncoding::encode(std::string text, const std::string& path) {
                 outFile.write(reinterpret_cast<const char *>(&buffer), sizeof(buffer));
                 word = word << (32 - currentLength + bufferRemaining);
                 word = word >> (32 - currentLength + bufferRemaining);
-                currentLength -= currentLength - bufferRemaining;
+                currentLength -= bufferRemaining;
                 bufferSize = 0;
                 buffer = 0;
             } else {
