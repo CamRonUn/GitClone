@@ -116,7 +116,7 @@ void HuffManEncoding::encode(std::string text, const std::string& path) {
                 outFile.write(reinterpret_cast<const char *>(&buffer), sizeof(buffer));
                 word = word << (32 - currentLength + bufferRemaining);
                 word = word >> (32 - currentLength + bufferRemaining);
-                currentLength -= currentLength - bufferRemaining;
+                currentLength -= bufferRemaining;
                 bufferSize = 0;
                 buffer = 0;
             } else {
